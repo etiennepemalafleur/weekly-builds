@@ -21,12 +21,12 @@ their own [standalone repositories](#graduated-standalone-repos).
 |---|---|---|
 | [Stock Toolkit](projects/stock-toolkit) | Finance | returns, volatility, drawdown |
 | [Portfolio Lab](projects/portfolio-lab) | Finance | mean-variance optimization |
-| [Backtester](projects/backtester) → [repo](https://github.com/GalacticChill/honest-backtester) | Finance | backtesting + walk-forward + bootstrap |
-| [Star Signals](projects/star-signals) → [repo](https://github.com/GalacticChill/star-signals) | Machine learning | supervised regression, feature importance |
+| [Backtester](projects/backtester) → [repo](https://github.com/etiennepemalafleur/honest-backtester) | Finance | backtesting + walk-forward + bootstrap |
+| [Star Signals](projects/star-signals) → [repo](https://github.com/etiennepemalafleur/star-signals) | Machine learning | supervised regression, feature importance |
 | [Market Structure](projects/market-structure) | Machine learning | unsupervised hierarchical clustering |
 | [Word Prints](projects/word-prints) | Machine learning | NLP / stylometry, text classification |
-| [Life & Money](projects/life-and-money) → [repo](https://github.com/GalacticChill/life-and-money) | Data & society | regression + residual analysis |
-| [Slang Half-Life](https://github.com/GalacticChill/slang-half-life) | Data & society | survival analysis (Kaplan-Meier) |
+| [Life & Money](projects/life-and-money) → [repo](https://github.com/etiennepemalafleur/life-and-money) | Data & society | regression + residual analysis |
+| [Slang Half-Life](https://github.com/etiennepemalafleur/slang-half-life) | Data & society | survival analysis (Kaplan-Meier) |
 | [Benford's Law](projects/benford) | Statistics | distributional goodness-of-fit |
 | [Forecastable?](projects/forecastable) | Forecasting | time-series, honest validation |
 | [Schelling](projects/schelling) | Simulation | agent-based modeling |
@@ -52,7 +52,7 @@ their own [standalone repositories](#graduated-standalone-repos).
   four weeks into a three-part honesty toolkit — no-lookahead strategies,
   walk-forward validation with an "overfitting tax," and block-bootstrap
   significance tests — and graduated to
-  **[honest-backtester](https://github.com/GalacticChill/honest-backtester)**.
+  **[honest-backtester](https://github.com/etiennepemalafleur/honest-backtester)**.
 
 ### Machine learning
 
@@ -60,7 +60,7 @@ their own [standalone repositories](#graduated-standalone-repos).
   surface *signal*? A model predicts a repo's stars from features split into those
   two camps; substance wins, and the biggest predictor is simply whether a project
   is still being worked on. Graduated to
-  **[star-signals](https://github.com/GalacticChill/star-signals)**.
+  **[star-signals](https://github.com/etiennepemalafleur/star-signals)**.
 - **[Market Structure](projects/market-structure)** — hand a clustering algorithm
   nothing but daily returns and watch it *rediscover the market's sectors*, then
   score the match honestly (it finds risk factors that cut across the tidy sector
@@ -83,8 +83,8 @@ their own [standalone repositories](#graduated-standalone-repos).
 - **[Life & Money](projects/life-and-money)** — does wealth buy a longer life? The
   Preston curve across ~200 countries, where clean water and sanitation turn out to
   rival income, and a residual analysis of who beats the odds. Graduated to
-  **[life-and-money](https://github.com/GalacticChill/life-and-money)**.
-- **[Slang Half-Life](https://github.com/GalacticChill/slang-half-life)** — how long
+  **[life-and-money](https://github.com/etiennepemalafleur/life-and-money)**.
+- **[Slang Half-Life](https://github.com/etiennepemalafleur/slang-half-life)** — how long
   does a slang term live? Survival analysis of a decade of Wiktionary lookups, with
   an installable dashboard that refreshes weekly. Built as its own repo from day one.
 
@@ -159,13 +159,13 @@ refuses to overstate its result:
 
 The projects polished into their own pip-installable, CI-tested repositories:
 
-- **[honest-backtester](https://github.com/GalacticChill/honest-backtester)** — a
+- **[honest-backtester](https://github.com/etiennepemalafleur/honest-backtester)** — a
   backtester built around the ways a backtest can fool you.
-- **[star-signals](https://github.com/GalacticChill/star-signals)** — does GitHub
+- **[star-signals](https://github.com/etiennepemalafleur/star-signals)** — does GitHub
   reward substance or surface signal?
-- **[life-and-money](https://github.com/GalacticChill/life-and-money)** — does wealth
+- **[life-and-money](https://github.com/etiennepemalafleur/life-and-money)** — does wealth
   buy a longer life?
-- **[slang-half-life](https://github.com/GalacticChill/slang-half-life)** — how long
+- **[slang-half-life](https://github.com/etiennepemalafleur/slang-half-life)** — how long
   does slang live? (with a live, offline-capable dashboard).
 
 ## How I work
