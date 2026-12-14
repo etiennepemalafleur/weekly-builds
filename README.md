@@ -33,7 +33,7 @@ their own [standalone repositories](#graduated-standalone-repos).
 | [Small Samples](projects/small-samples) | Statistics | empirical-Bayes shrinkage |
 | [Causal Traps](projects/causal-traps) | Statistics | causal inference (DAGs, adjustment) |
 | [Flight Network](projects/flight-network) | Networks | graph theory, robustness |
-| [Recommender](projects/recommender) | Machine learning | collaborative filtering, matrix factorization |
+| [Recommender](projects/recommender) | Machine learning | collaborative filtering, matrix factorization + BPR ranking |
 | [Neural Net](projects/neural-net) | Machine learning | neural network + backprop from scratch (ReLU, real digits) |
 
 ---
@@ -70,8 +70,9 @@ their own [standalone repositories](#graduated-standalone-repos).
   away. 87% accuracy on unseen books — beating the full vocabulary.
 - **[Recommender](projects/recommender)** — does matrix factorization beat "most
   popular"? Built from scratch on MovieLens, it barely beats a plain bias model on
-  rating error and *loses* to popularity on actual top-10 recommendations — better
-  ratings, worse recommendations.
+  rating error and *loses* to popularity on actual top-10 recommendations — until a
+  ranking-trained model (BPR, also from scratch) is built for the right objective and
+  finally overtakes popularity. Better ratings, worse recommendations — then fixed.
 - **[Neural Net](projects/neural-net)** — a multilayer perceptron with hand-written
   backprop (no framework), verified by gradient-checking to 1e-7, learning nonlinear
   boundaries (XOR, moons, circles, spirals) that a linear model can't touch — then
@@ -149,7 +150,9 @@ refuses to overstate its result:
   stay in their lane.
 - **Win the right metric, not the easy one.** Recommender shows a matrix-factorization
   model beating the baselines on RMSE while *losing* to plain popularity on top-10
-  recall — a reminder to evaluate on the objective you actually care about.
+  recall — then fixes it by training a ranking model (BPR) for the objective it's
+  actually scored on, which finally beats popularity. Train and evaluate on what you
+  care about.
 - **Prove the math, and ask "worth it vs what?"** Neural Net gradient-checks its
   hand-written backprop against numerical gradients before trusting a result, and is
   explicit that its big accuracy win only exists because the problems were built to be
@@ -209,3 +212,4 @@ Each week's project starts with a short plan in [`plans/`](plans):
 | 2026-11-09 | [Recommender (collaborative filtering)](plans/2026-11-09-recommender.md) |
 | 2026-11-16 | [Neural Net from scratch](plans/2026-11-16-neural-net.md) |
 | 2026-11-24 | [Neural Net: ReLU + real digits (depth)](plans/2026-11-24-neural-net-digits.md) |
+| 2026-12-14 | [Recommender: BPR ranking (depth)](plans/2026-12-14-recommender-bpr.md) |

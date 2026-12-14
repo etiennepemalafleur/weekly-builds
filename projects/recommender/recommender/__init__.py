@@ -5,9 +5,11 @@ to matrix factorization, judged on rating error, cold start, and -- the honest t
 top-N ranking against a plain popularity list.
 """
 
+from . import ranking
 from .data import fetch, load, save, train_test_split
 from .evaluate import popularity_scores, recall_at_k, rmse, rmse_by_activity
 from .models import BiasModel, GlobalMean, ItemMean, MatrixFactorization
+from .ranking import BPR, RankingComparison, compare
 
 __all__ = [
     "fetch",
@@ -22,4 +24,8 @@ __all__ = [
     "rmse_by_activity",
     "recall_at_k",
     "popularity_scores",
+    "BPR",
+    "compare",
+    "RankingComparison",
+    "ranking",
 ]

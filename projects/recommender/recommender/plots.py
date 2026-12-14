@@ -12,6 +12,48 @@ import numpy as np
 import pandas as pd
 
 
+def plot_ranking_models(cmp, out_path: str | Path) -> Path:
+    """Top-K recall by model: BPR vs the RMSE model vs popularity."""
+    out_path = Path(out_path)
+    k = cmp.headline_k
+    names = list(cmp.recall)
+    vals = [cmp.at(n) for n in names]
+    colors = {"BPR (ranking)": "#2e86ab", "MF (ratings)": "#e0a800",
+              "Most popular": "#d1495b"}
+    fig, ax = plt.subplots(figsize=(7.5, 5.5))
+    bars = ax.bar(names, vals, color=[colors.get(n, "#888") for n in names])
+    for b, v in zip(bars, vals):
+        ax.text(b.get_x() + b.get_width() / 2, v + 0.002, f"{v:.3f}", ha="center",
+                fontsize=10)
+    ax.set_ylabel(f"recall@{k} of held-out liked movies")
+    ax.set_title("Train for the right objective, and ranking wins\n"
+                 "(BPR beats popularity; the RMSE model still trails it)")
+    ax.grid(axis="y", alpha=0.3)
+    fig.tight_layout()
+    fig.savefig(out_path, dpi=120)
+    plt.close(fig)
+    return out_path
+
+
+def plot_recall_curve(cmp, out_path: str | Path) -> Path:
+    """Recall@K across a range of K for each model."""
+    out_path = Path(out_path)
+    colors = {"BPR (ranking)": "#2e86ab", "MF (ratings)": "#e0a800",
+              "Most popular": "#d1495b"}
+    fig, ax = plt.subplots(figsize=(8.5, 5.5))
+    for name, series in cmp.recall.items():
+        ax.plot(cmp.ks, series, "o-", color=colors.get(name, "#888"), label=name)
+    ax.set_xlabel("K (length of the recommendation list)")
+    ax.set_ylabel("recall@K of held-out liked movies")
+    ax.set_title("BPR leads at every list length")
+    ax.legend()
+    ax.grid(alpha=0.3)
+    fig.tight_layout()
+    fig.savefig(out_path, dpi=120)
+    plt.close(fig)
+    return out_path
+
+
 def plot_rmse_ladder(rmses: dict, out_path: str | Path) -> Path:
     """Bar chart of test RMSE per model — note how little MF adds over the biases."""
     out_path = Path(out_path)
